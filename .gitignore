@@ -1,0 +1,36 @@
+# Python virtual environments & bytecode
+.venv/
+env/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local model weights (downloaded on demand)
+models/all-MiniLM-L6-v2/model.safetensors
+*.safetensors
+*.bin
+*.pt
+*.onnx
+
+# Package managers & temp binaries
+uv.exe
+uv.zip
+uvw.exe
+uvx.exe
+
+# Output & temp data
+output/*.csv
+output/*.json
+output/*.md
+!output/.gitkeep
+data/
+
+# Environment files
+.env
+.env.local

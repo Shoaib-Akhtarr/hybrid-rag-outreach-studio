@@ -1,0 +1,252 @@
+[
+  {
+    "id": "case_cloud_01",
+    "title": "Distributed Cloud Latency & Multi-Tenant Kubernetes Optimization",
+    "industry": "B2B Cloud SaaS",
+    "client_name": "ScaleMesh Networks",
+    "key_metrics": "Reduced multi-tenant Kubernetes latency spikes by 42% and saved 35+ weekly DevOps maintenance hours",
+    "summary": "Eliminated severe p99 latency spikes across multi-tenant Kubernetes clusters during 50M+ daily API peak loads without adding SRE headcount.",
+    "content": "ScaleMesh Networks was struggling with severe p99 latency spikes across their multi-tenant Kubernetes clusters during 50M+ daily API peak loads. Senior backend developers were repeatedly pulled into firefighting DevOps maintenance. We deployed dynamic compute node scaling and automated ingress traffic shaping, cutting latency spikes by 42% and saving over 35 hours of manual DevOps firefighting every single week.",
+    "tags": ["kubernetes", "devops", "latency", "distributed systems", "cloud infrastructure", "microservices", "saas", "api"]
+  },
+  {
+    "id": "case_cloud_02",
+    "title": "AWS Cloud Spend & FinOps Infrastructure Rightsizing",
+    "industry": "B2B Cloud SaaS",
+    "client_name": "DataVertex Analytics",
+    "key_metrics": "Cut monthly AWS cloud spend by 38% ($124,000/mo) while sustaining 99.99% uptime",
+    "summary": "Audited over-provisioned EC2 and RDS instances, implementing automated spot instance orchestration and cold-tier data archiving.",
+    "content": "DataVertex Analytics saw their cloud infrastructure bill surge to over $320,000 per month due to runaway idle instances and unindexed analytics queries. By deploying our automated FinOps rightsizing engine and intelligent storage tiering, they eliminated redundant resources and reduced their monthly AWS spend by 38%, unlocking $1.48M in annual EBITDA improvements.",
+    "tags": ["finops", "aws", "cloud cost", "cost optimization", "ec2", "infrastructure", "devops"]
+  },
+  {
+    "id": "case_cloud_03",
+    "title": "Microservices CI/CD Deployment Pipeline Acceleration",
+    "industry": "B2B Cloud SaaS",
+    "client_name": "HyperSync Cloud",
+    "key_metrics": "Slashing deployment build times from 48 minutes to 6.5 minutes across 80+ microservices",
+    "summary": "Rebuilt distributed build pipelines with remote caching and parallel test sharding to unblock engineering velocity.",
+    "content": "HyperSync Cloud had scaled to 120 engineers, but build queues were averaging 48 minutes per PR, stalling daily release cycles. We re-engineered their GitLab/GitHub Actions pipeline with distributed Bazel remote caching and containerized test sharding. Deployment turnaround dropped to 6.5 minutes, increasing engineering daily deploy frequency by 4.2x.",
+    "tags": ["ci/cd", "deployment", "microservices", "build time", "devops", "developer productivity", "git"]
+  },
+  {
+    "id": "case_cloud_04",
+    "title": "Database Connection Pooling & PostgreSQL Read Replica Scaling",
+    "industry": "B2B Cloud SaaS",
+    "client_name": "MetricHub IO",
+    "key_metrics": "Eliminated database connection pool timeouts and increased query throughput by 310%",
+    "summary": "Resolved database connection bottlenecks for a fast-growing B2B analytics platform during high-concurrency spikes.",
+    "content": "MetricHub IO experienced recurring 504 gateway timeouts when enterprise customers generated large exports concurrently. We deployed PgBouncer connection pooling paired with read-replica query routing and Redis caching, boosting peak throughput by 310% with zero downtime.",
+    "tags": ["postgresql", "database", "scaling", "redis", "caching", "sql", "backend", "concurrency"]
+  },
+  {
+    "id": "case_fintech_01",
+    "title": "Cross-Border Payment Fraud & AML Compliance Automation",
+    "industry": "FinTech & Payments",
+    "client_name": "PayFlow International",
+    "key_metrics": "Cut false-positive transaction declines by 78% and automated 90% of manual AML compliance reviews",
+    "summary": "Implemented real-time transaction screening and compliance orchestration for a global cross-border payments platform preparing for regulatory audits.",
+    "content": "PayFlow International was expanding their cross-border payment rails into Latin America and EMEA, but experienced an unacceptable spike in false-positive transaction declines (4.8% of legitimate transactions). By deploying our real-time behavioral fraud and AML screening engine, PayFlow automated 90% of preliminary risk assessments, reduced false-positive declines to under 1.0%, and successfully passed their international regulatory compliance audit 3 weeks ahead of schedule.",
+    "tags": ["fraud", "aml", "compliance", "payments", "fintech", "transaction monitoring", "risk management", "regtech"]
+  },
+  {
+    "id": "case_fintech_02",
+    "title": "Merchant Onboarding KYC Verification Streamlining",
+    "industry": "FinTech & Payments",
+    "client_name": "StratosPay Solutions",
+    "key_metrics": "Reduced B2B merchant verification turnaround from 4 business days to under 12 minutes",
+    "summary": "Automated document OCR, business registry verification, and sanction list screening for B2B payment onboarding.",
+    "content": "StratosPay was losing 32% of prospective merchants during the tedious 4-day document verification process. Our automated verification pipeline verified corporate registrations and UBO disclosures in real time, increasing onboarding completion rate by 45%.",
+    "tags": ["kyc", "onboarding", "merchants", "fintech", "ocr", "compliance", "identity verification"]
+  },
+  {
+    "id": "case_fintech_03",
+    "title": "Chargeback Mitigation & Dispute Automation for Digital Marketplaces",
+    "industry": "FinTech & Payments",
+    "client_name": "NexisMarket Payments",
+    "key_metrics": "Recovered $1.8M in disputed chargebacks and lifted representment win rates to 74%",
+    "summary": "Automated evidence compilation and card-brand dispute submission for high-volume marketplace transactions.",
+    "content": "NexisMarket was overwhelmed by friendly fraud chargebacks across Visa and Mastercard networks. We deployed automated evidence packaging that correlated delivery receipts, IP logs, and buyer telemetry, lifting win rates from 28% to 74%.",
+    "tags": ["chargebacks", "disputes", "fraud", "payments", "visa", "mastercard", "fintech"]
+  },
+  {
+    "id": "case_fintech_04",
+    "title": "Real-Time Ledger Reconciliation & Settlement Matching",
+    "industry": "FinTech & Payments",
+    "client_name": "ClearBank Rails",
+    "key_metrics": "Automated reconciliation of 15M daily transactions with 99.998% automated match rate",
+    "summary": "Replaced manual end-of-day spreadsheet reconciliation with a high-throughput immutable double-entry ledger engine.",
+    "content": "ClearBank Rails previously employed 18 accounting analysts to manually investigate settlement breaks between clearing houses. Our distributed reconciliation system processed 15M daily transfers in real-time, eliminating settlement breaks within 60 days.",
+    "tags": ["reconciliation", "ledger", "settlement", "banking", "fintech", "accounting", "treasury"]
+  },
+  {
+    "id": "case_health_01",
+    "title": "Telehealth Clinician Burnout & Ambient EHR Documentation Reduction",
+    "industry": "HealthTech",
+    "client_name": "MedVantage Virtual Care",
+    "key_metrics": "Cut physician post-consult documentation time from 20 mins to under 4 mins with 100% HIPAA/SOC-2 compliance",
+    "summary": "Automated clinical note generation and EHR entry for 250+ telemedicine physicians, eliminating burnout and boosting provider retention.",
+    "content": "MedVantage Virtual Care scaled rapidly to over 250 telehealth physicians across 18 clinical specialties. However, physician satisfaction was plummeting due to administrative burden: doctors spent an average of 18-22 minutes after each patient consultation manually typing notes into legacy EHR systems. We deployed an ambient clinical documentation workflow with built-in medical entity extraction and automated HIPAA/SOC-2 guardrails. As a result, post-consultation documentation time was slashed by 75% (to under 4 minutes per visit), doctor retention increased by 40%, and compliance audits achieved a 100% clean record.",
+    "tags": ["telemedicine", "ehr", "clinical documentation", "hipaa", "healthtech", "physician burnout", "soc-2", "clinical operations"]
+  },
+  {
+    "id": "case_health_02",
+    "title": "Patient Appointment No-Show Reduction & Predictive Scheduling",
+    "industry": "HealthTech",
+    "client_name": "CarePoint Specialty Clinics",
+    "key_metrics": "Reduced patient clinic no-show rates from 24% to 8.5%, recovering $2.1M in annual clinic capacity",
+    "summary": "Deployed two-way SMS conversational scheduling and predictive cancellation fill algorithms for outpatient networks.",
+    "content": "CarePoint clinics struggled with empty exam rooms caused by last-minute patient cancellations. Our predictive dispatch platform sent tailored reminders and automatically offered open slots to waitlisted patients, filling 82% of vacated appointments.",
+    "tags": ["scheduling", "no-show", "patient engagement", "healthtech", "clinics", "outpatient"]
+  },
+  {
+    "id": "case_health_03",
+    "title": "Automated Prior Authorization & Insurance Claims Clearing",
+    "industry": "HealthTech",
+    "client_name": "ApexHealth Systems",
+    "key_metrics": "Cut insurance prior-authorization wait times from 14 days to under 48 hours",
+    "summary": "Synthesized clinical diagnosis codes with payer medical necessity rules to automate prior auth submissions.",
+    "content": "ApexHealth patients faced weeks of delay waiting for payer approvals on specialized treatments. By automating electronic prior auth (ePA) document synthesis and cross-referencing payer policy databases, approval turnaround fell by 85%.",
+    "tags": ["prior authorization", "insurance", "claims", "healthtech", "billing", "payer"]
+  },
+  {
+    "id": "case_health_04",
+    "title": "HIPAA-Compliant Remote Patient Monitoring (RPM) Telemetry",
+    "industry": "HealthTech",
+    "client_name": "CardioGuard Tech",
+    "key_metrics": "Connected 12,000+ IoT patient heart monitors with zero security incidents and 99.98% packet delivery",
+    "summary": "Built end-to-end encrypted medical telemetry pipelines streaming vital data directly to hospital EHR dashboards.",
+    "content": "CardioGuard required a fault-tolerant medical IoT ingest pipeline capable of processing ECG telemetry without dropping critical arrhythmia alerts. Our HIPAA-compliant stream ingestion handled 20,000 events/sec with end-to-end encryption.",
+    "tags": ["rpm", "iot", "hipaa", "telemetry", "cardiology", "medical devices", "healthtech"]
+  },
+  {
+    "id": "case_cyber_01",
+    "title": "Enterprise SOC Alert Fatigue Elimination & MTTR Incident Triage",
+    "industry": "CyberSecurity",
+    "client_name": "IronDefend Global",
+    "key_metrics": "Cut mean-time-to-respond (MTTR) by 68% and eliminated 85% of false-positive SOC alerts",
+    "summary": "Deployed automated alert aggregation and graph-based threat correlation for enterprise Security Operations Centers.",
+    "content": "IronDefend's Tier-1 SOC analysts were drowning in 4,500 daily SIEM security alerts, causing burnout and delayed responses to legitimate zero-day indicators. We deployed an automated security orchestration engine that deduplicated alert floods and enriched contextual host logs. MTTR dropped from 45 minutes to under 14 minutes, with 85% of benign noise filtered autonomously.",
+    "tags": ["soc", "siem", "alert fatigue", "mttr", "incident response", "cybersecurity", "threat intelligence"]
+  },
+  {
+    "id": "case_cyber_02",
+    "title": "Zero-Trust Endpoint Compliance & Shadow IT Discovery",
+    "industry": "CyberSecurity",
+    "client_name": "CyberVanguard Shield",
+    "key_metrics": "Discovered 450+ unmanaged cloud assets and enforced 100% endpoint compliance across 15,000 remote workers",
+    "summary": "Automated continuous endpoint posture assessments and SaaS application discovery for hybrid enterprises.",
+    "content": "CyberVanguard needed to enforce zero-trust policies following an acquisition that introduced hundreds of unknown devices. Our passive network discovery mapped all unauthorized cloud services and brought 100% of devices into SOC-2 compliance within 30 days.",
+    "tags": ["zero trust", "endpoint", "shadow it", "compliance", "soc-2", "cybersecurity"]
+  },
+  {
+    "id": "case_cyber_03",
+    "title": "Cloud Identity & Entitlement Management (CIEM) Privilege Remediation",
+    "industry": "CyberSecurity",
+    "client_name": "SecurCloud IAM",
+    "key_metrics": "Removed 18,000+ inactive over-privileged IAM permissions across multi-cloud environments",
+    "summary": "Automated least-privilege role rightsizing across AWS, Azure, and Google Cloud Platform accounts.",
+    "content": "SecurCloud discovered thousands of orphaned IAM roles with administrative privileges left behind by contract developers. Our automated CIEM analysis rightsized permissions based on actual 90-day usage logs, cutting cloud attack surface area by 82%.",
+    "tags": ["iam", "ciem", "cloud security", "least privilege", "aws", "azure", "cybersecurity"]
+  },
+  {
+    "id": "case_ecom_01",
+    "title": "Headless E-Commerce Page Load Acceleration & Conversion Optimization",
+    "industry": "E-Commerce & Retail Tech",
+    "client_name": "AuraCommerce Brand",
+    "key_metrics": "Improved Core Web Vitals LCP by 62% and lifted mobile checkout conversion rate by 22%",
+    "summary": "Rebuilt legacy monolithic storefront with edge-rendered headless architecture and smart asset prefetching.",
+    "content": "AuraCommerce had a 4.2-second mobile page load time on Shopify/Magento, leading to high bounce rates. By implementing Next.js edge caching and optimized image streaming, Largest Contentful Paint (LCP) dropped to 1.1 seconds, directly boosting checkout conversions by 22% ($3.2M ARR gain).",
+    "tags": ["ecommerce", "conversion", "headless", "shopify", "nextjs", "core web vitals", "performance"]
+  },
+  {
+    "id": "case_ecom_02",
+    "title": "Dynamic Omnichannel Inventory Allocation & Out-of-Stock Prevention",
+    "industry": "E-Commerce & Retail Tech",
+    "client_name": "TrendRetail Direct",
+    "key_metrics": "Cut retail stockouts by 47% and reduced regional shipping overhead by $890,000 annually",
+    "summary": "Predictive localized demand forecasting linking warehouse distribution with live cart intent.",
+    "content": "TrendRetail lost millions during peak holidays due to stockouts in East Coast fulfillment centers while West Coast warehouses sat overstocked. Our predictive replenishment engine rebalanced regional inventory, cutting split-shipment costs by 34%.",
+    "tags": ["inventory", "retail", "supply chain", "stockout", "ecommerce", "fulfillment"]
+  },
+  {
+    "id": "case_ecom_03",
+    "title": "Post-Purchase Return Fraud & Friendly Fraud Prevention",
+    "industry": "E-Commerce & Retail Tech",
+    "client_name": "LuxeStyle Apparel",
+    "key_metrics": "Prevented $1.4M in wardrobing return fraud while maintaining frictionless returns for VIP shoppers",
+    "summary": "Behavioral telemetry and serial-returner risk profiling at the point of digital return initiation.",
+    "content": "LuxeStyle was suffering from return abuse where high-end apparel was worn and returned. We introduced predictive return gating that required physical barcode scanning for high-risk accounts while allowing instant 1-click refunds for loyal buyers.",
+    "tags": ["returns", "fraud", "ecommerce", "retail", "loss prevention", "customer experience"]
+  },
+  {
+    "id": "case_hr_01",
+    "title": "Technical Engineering Candidate Screening & Pipeline Automation",
+    "industry": "HRTech & Talent",
+    "client_name": "TalentSprint Global",
+    "key_metrics": "Cut time-to-hire from 52 days to 18 days and saved 120+ senior engineering interview hours monthly",
+    "summary": "Automated practical code evaluation and asynchronous candidate technical benchmarking.",
+    "content": "TalentSprint's engineering hiring managers spent 15+ hours weekly evaluating unqualified resumes and conducting phone screens. Our automated skill validation system pre-screened technical capabilities, raising onsite-to-offer ratios from 1:8 to 1:2.",
+    "tags": ["recruiting", "hiring", "hrtech", "time to hire", "engineering hiring", "talent acquisition"]
+  },
+  {
+    "id": "case_hr_02",
+    "title": "Employee Retention & Early Burnout Prediction Modeling",
+    "industry": "HRTech & Talent",
+    "client_name": "VibeMetrics Enterprise",
+    "key_metrics": "Reduced unwanted voluntary engineering turnover by 34% across 2,400 employees",
+    "summary": "Analyzed anonymous engagement pulses, sprint velocity trends, and 1-on-1 sentiment to identify flight risk early.",
+    "content": "VibeMetrics was suffering from senior engineer turnover during a critical product migration. Our retention telemetry alerted managers to workload fatigue 6 weeks before resignation risk materialized, enabling timely compensation and workload rebalancing.",
+    "tags": ["retention", "burnout", "turnover", "hrtech", "employee engagement", "people analytics"]
+  },
+  {
+    "id": "case_supply_01",
+    "title": "Last-Mile Delivery Route Optimization & Fuel Consumption Reduction",
+    "industry": "Supply Chain & Logistics",
+    "client_name": "MetroFleet Express",
+    "key_metrics": "Reduced fleet fuel consumption by 21% and increased daily stops per driver from 82 to 114",
+    "summary": "Dynamic vehicle routing algorithm incorporating live traffic patterns, delivery time-windows, and vehicle capacity.",
+    "content": "MetroFleet operated 350 urban delivery vans with high fuel costs and delayed deliveries. We integrated real-time dynamic dispatch that adjusted routes as new pickups entered the queue, cutting 4,200 fleet miles daily and saving $680,000 in fuel.",
+    "tags": ["logistics", "supply chain", "routing", "fleet management", "fuel reduction", "last mile"]
+  },
+  {
+    "id": "case_supply_02",
+    "title": "Cold-Chain Temperature Telemetry & Perishable Spoilage Prevention",
+    "industry": "Supply Chain & Logistics",
+    "client_name": "PharmaFresh ColdChain",
+    "key_metrics": "Reduced vaccine and biologic cargo spoilage to 0.02% during transcontinental freight",
+    "summary": "Real-time cellular IoT temperature logging and automated reefer truck re-routing upon thermal anomaly detection.",
+    "content": "PharmaFresh transported sensitive biologic medications that spoiled if refrigerated containers deviated more than 2°C. Our automated telemetry alerted dispatchers to compressor failures instantly, preventing over $4M in pharmaceutical cargo loss.",
+    "tags": ["cold chain", "pharma", "iot", "temperature", "logistics", "freight", "telemetry"]
+  },
+  {
+    "id": "case_martech_01",
+    "title": "Cold Outbound Email Deliverability & Domain Reputation Recovery",
+    "industry": "MarTech & SalesTech",
+    "client_name": "OutreachScale Media",
+    "key_metrics": "Restored primary domain inbox placement from 41% to 98.4% across Google Workspace and Office 365",
+    "summary": "Automated DNS record alignment (SPF, DKIM, DMARC), inbox warmup ramp-up, and spam trap filtering.",
+    "content": "OutreachScale suffered severe spam filtering after an aggressive marketing blast burned their primary domains. We rebuilt their domain architecture across 12 secondary sending pools with gradual ramping and bounce prevention, recovering $1.1M in lost pipeline.",
+    "tags": ["deliverability", "cold email", "spf", "dkim", "dmarc", "sales", "martech", "inbox"]
+  },
+  {
+    "id": "case_martech_02",
+    "title": "Inbound Lead Routing Latency & Speed-to-Lead Acceleration",
+    "industry": "MarTech & SalesTech",
+    "client_name": "FastTrack Revenue",
+    "key_metrics": "Reduced high-intent inbound lead response time from 4.2 hours to 45 seconds, lifting demo booking by 38%",
+    "summary": "Real-time data enrichment and automated calendar scheduling triggered instantly upon form submission.",
+    "content": "FastTrack Revenue's SDRs took over 4 hours to qualify inbound demo requests, during which prospective buyers cooled off. Our instant enrichment pipeline qualified leads and placed calendars directly on the post-submission confirmation screen.",
+    "tags": ["speed to lead", "inbound", "lead routing", "sales", "crm", "martech", "conversion"]
+  },
+  {
+    "id": "case_martech_03",
+    "title": "CRM Contact Data Hygiene & Auto-Enrichment Sync",
+    "industry": "MarTech & SalesTech",
+    "client_name": "SyncForce Systems",
+    "key_metrics": "Cleaned 350,000 stale CRM records and reduced outbound bounce rate from 14.2% to 0.8%",
+    "summary": "Continuous background verification of prospect employment changes, email validation, and company funding rounds.",
+    "content": "SyncForce's sales team was wasting 30% of their outreach prospecting contacts who had left their roles. Our automated CRM sync updated job titles and email routing within 24 hours of public updates, eliminating bad outreach and domain burn.",
+    "tags": ["crm", "data hygiene", "enrichment", "salesforce", "hubspot", "sales", "data quality"]
+  }
+]

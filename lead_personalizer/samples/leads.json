@@ -1,0 +1,59 @@
+[
+  {
+    "id": "lead_001",
+    "name": "Marcus Vance",
+    "job_title": "VP of Engineering",
+    "company_name": "CloudScale Systems",
+    "industry": "B2B Cloud SaaS",
+    "linkedin_url": "https://linkedin.com/in/marcus-vance-cloud",
+    "professional_background": "Ex-Stripe Infrastructure Lead, currently scaling engineering from 40 to 120 developers at CloudScale.",
+    "skills": ["Distributed Systems", "Kubernetes", "Go", "AWS Architecture"],
+    "recent_activities": [
+      "Posted on LinkedIn about the pains of managing multi-tenant Kubernetes clusters at 50M daily API calls",
+      "Announced hiring 15 backend engineers across US and Europe"
+    ],
+    "company_needs": [
+      "Reducing cloud latency spikes during peak traffic",
+      "Preventing engineering team from drowning in DevOps maintenance"
+    ],
+    "lead_intent": "cold"
+  },
+  {
+    "id": "lead_002",
+    "name": "Elena Rostova",
+    "job_title": "Head of Risk & Fraud Operations",
+    "company_name": "PayStream Global",
+    "industry": "FinTech & Payments",
+    "linkedin_url": "https://linkedin.com/in/elena-rostova-fintech",
+    "professional_background": "12 years in payment fraud detection, previously Senior Director at Adyen.",
+    "skills": ["Transaction Monitoring", "AML Compliance", "Real-Time Fraud Prevention", "Regulatory Tech"],
+    "recent_activities": [
+      "Keynote speaker at Money20/20 on reducing false-positive transaction declines without increasing manual review costs",
+      "PayStream Global expanded cross-border payment rails to Latin America"
+    ],
+    "company_needs": [
+      "Reducing false-positive decline rates for cross-border transactions",
+      "Automating AML investigation workflows before Q4 audit"
+    ],
+    "lead_intent": "warm"
+  },
+  {
+    "id": "lead_003",
+    "name": "Dr. Sarah Chen",
+    "job_title": "Chief Medical & Operations Officer",
+    "company_name": "CareSync Telehealth",
+    "industry": "HealthTech",
+    "linkedin_url": "https://linkedin.com/in/dr-sarah-chen-health",
+    "professional_background": "Board-certified physician turned digital health executive; leads 200+ telemedicine providers.",
+    "skills": ["Clinical Operations", "HIPAA Compliance", "Telemedicine Workflows", "Physician Retention"],
+    "recent_activities": [
+      "Published an op-ed in Healthcare Executive on reducing clinician burnout caused by repetitive EHR data entry",
+      "CareSync raised $25M Series B to expand mental health virtual care"
+    ],
+    "company_needs": [
+      "Cutting physician post-consultation documentation time from 20 mins to under 5 mins",
+      "Ensuring 100% HIPAA and SOC-2 data compliance across all clinical notes"
+    ],
+    "lead_intent": "cold"
+  }
+]

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Lead Personalizer & RAG Studio</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            },
+            dark: {
+              900: '#070a13',
+              800: '#0f172a',
+              700: '#1e293b',
+              600: '#334155'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-dark-900 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-dark-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-brand-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-100 to-cyan-300 bg-clip-text text-transparent">
+              AI Lead Personalizer
+            </span>
+            <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+              RAG Enabled
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Multi-Channel Outreach with Semantic Evidence Retrieval</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center space-x-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button onclick="switchTab('tab-single')" id="nav-single" class="nav-btn flex items-center space-x-2 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 bg-cyan-600 text-white shadow-sm">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span>Prospect Studio</span>
+        </button>
+
+        <button onclick="switchTab('tab-knowledge')" id="nav-knowledge" class="nav-btn flex items-center space-x-2 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Knowledge Base (RAG)</span>
+        </button>
+
+        <button onclick="switchTab('tab-batch')" id="nav-batch" class="nav-btn flex items-center space-x-2 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          <span>Batch Engine</span>
+        </button>
+
+        <button onclick="switchTab('tab-benchmark')" id="nav-benchmark" class="nav-btn flex items-center space-x-2 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Evaluation & Benchmarks</span>
+        </button>
+      </nav>
+
+      <!-- Status Pill -->
+      <div class="hidden sm:flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="badge-engine-status" class="text-slate-300 font-mono text-[11px]">RAG Engine Active</span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: SINGLE PROSPECT STUDIO              -->
+    <!-- ========================================== -->
+    <section id="tab-single" class="tab-content space-y-6">
+
+      <!-- Hero Banner -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 relative overflow-hidden border border-slate-800">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <span>Target Prospect Outreach Generator</span>
+              <span class="text-xs font-mono font-normal px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Zero Fluff + RAG</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+              Analyzes lead background and automatically retrieves the most semantically relevant case studies from your knowledge base to craft high-converting LinkedIn and Cold Email campaigns.
+            </p>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs text-slate-400 font-medium">Load Sample:</span>
+            <button onclick="loadSampleLead(0)" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+              <span>👤 Marcus (VP Eng)</span>
+            </button>
+            <button onclick="loadSampleLead(1)" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+              <span>👤 Elena (FinTech Head)</span>
+            </button>
+            <button onclick="loadSampleLead(2)" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+              <span>👤 Dr. Sarah (Health CMO)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Lead & Sender Dossier (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-panel rounded-2xl p-5 border border-slate-800 space-y-4">
+            
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                Prospect Dossier
+              </h2>
+              <div class="flex items-center space-x-3">
+                <label class="flex items-center space-x-1.5 text-xs text-cyan-300 font-medium cursor-pointer">
+                  <input id="toggle-rag" type="checkbox" checked class="w-3.5 h-3.5 accent-cyan-500 rounded">
+                  <span>RAG Matching</span>
+                </label>
+                <button onclick="clearLeadForm()" class="text-xs text-slate-400 hover:text-slate-200">Clear</button>
+              </div>
+            </div>
+
+            <!-- Lead Form Fields -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-1">Full Name</label>
+                <input id="lead-name" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none" value="Elena Rostova">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-1">Job Title</label>
+                <input id="lead-title" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none" value="Head of Risk & Fraud Operations">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-1">Company Name</label>
+                <input id="lead-company" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none" value="PayStream Global">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-1">Industry</label>
+                <input id="lead-industry" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none" value="FinTech & Payments">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Professional Background / Track Record</label>
+              <textarea id="lead-background" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none resize-none">12 years in payment fraud detection, previously Senior Director at Adyen.</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Recent Activities / Public Announcements</label>
+              <textarea id="lead-activities" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none resize-none">Keynote speaker at Money20/20 on reducing false-positive transaction declines without increasing manual review costs.</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Identified Operational Challenges / Needs</label>
+              <textarea id="lead-needs" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none resize-none">Reducing false-positive decline rates for cross-border transactions; automating AML investigation workflows before Q4 audit.</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Buyer Intent Level</label>
+              <select id="lead-intent" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none">
+                <option value="cold">Cold Outreach (Unaware / Low Familiarity)</option>
+                <option value="warm" selected>Warm Prospect (Engaged with content)</option>
+                <option value="inbound">Inbound Lead (High Intent)</option>
+              </select>
+            </div>
+
+            <!-- Sender Context Accordion -->
+            <div class="border border-slate-800 rounded-xl p-3 bg-slate-900/60 space-y-3">
+              <div class="flex items-center justify-between cursor-pointer" onclick="toggleSenderContext()">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                  <span class="text-xs font-semibold text-slate-300">Sender Context (Your Pitch)</span>
+                </div>
+                <svg id="sender-arrow" class="w-4 h-4 text-slate-400 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+
+              <div id="sender-fields" class="space-y-2 pt-2 border-t border-slate-800">
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="sender-name" type="text" placeholder="Sender Name" value="Alex Mercer" class="bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200">
+                  <input id="sender-company" type="text" placeholder="Company" value="Nexus Technologies" class="bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200">
+                </div>
+                <input id="sender-title" type="text" placeholder="Job Title" value="Growth & Solutions Lead" class="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200">
+                <textarea id="sender-prop" rows="2" placeholder="Value Proposition" class="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200 resize-none">automates data workflows and cuts operational latency by 40% with zero DevOps disruption</textarea>
+                <textarea id="sender-proof" rows="2" placeholder="Fallback Social Proof" class="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200 resize-none">Helped 45+ enterprise teams reduce workflow turnaround time by 60% without adding headcount.</textarea>
+              </div>
+            </div>
+
+            <!-- Primary Generate Button -->
+            <button
+              id="btn-generate-campaign"
+              onclick="generateOutreachCampaign()"
+              class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 via-indigo-600 to-brand-600 hover:from-cyan-500 hover:to-brand-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center space-x-2 transition-all transform active:scale-[0.98]"
+            >
+              <svg id="campaign-spinner" class="hidden animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span id="campaign-btn-text">🎯 Generate Multi-Channel Campaign</span>
+              <kbd class="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[10px] bg-white/20 rounded font-mono">Ctrl + Enter</kbd>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Right Column: Campaign Output Suite (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+
+          <!-- RAG Retrieved Evidence & Grounding Card -->
+          <div id="rag-evidence-card" class="glass-panel rounded-2xl p-4 border border-cyan-800/60 bg-cyan-950/20 hidden space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2 flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-xs border border-cyan-500/40">📚 RAG Matched Case Study</span>
+                <span id="rag-match-score-badge" class="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 font-mono text-xs border border-emerald-700/60 font-bold">92% Match</span>
+                <span id="grounding-badge" class="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 font-mono text-xs border border-emerald-500/50 font-bold flex items-center gap-1">
+                  <span>🛡️ 100% Grounded</span>
+                </span>
+              </div>
+              <button onclick="switchTab('tab-knowledge')" class="text-xs text-cyan-400 hover:text-cyan-300">View in KB →</button>
+            </div>
+            <div id="rag-case-study-title" class="text-sm font-semibold text-white">Cross-Border Payment Fraud & AML Automation</div>
+            <div id="rag-proof-point" class="text-xs text-slate-300 font-mono bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
+              Cut false-positive transaction declines by 78% and automated 90% of manual AML reviews
+            </div>
+            <div id="grounding-metrics-row" class="text-xs flex items-center gap-1.5 pt-1 text-slate-400">
+              <span class="font-medium text-slate-300">Verified Numbers:</span>
+              <div id="grounding-verified-chips" class="flex flex-wrap gap-1"></div>
+            </div>
+          </div>
+
+          <!-- Strategy & Tone Header Card -->
+          <div id="campaign-strategy-card" class="glass-panel rounded-2xl p-4 border border-slate-800 hidden">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] uppercase font-mono tracking-wider text-slate-400">Calibrated Tone</span>
+                <div id="campaign-tone-badge" class="text-sm font-semibold text-cyan-300 mt-0.5">Peer-to-peer technical & metric-driven</div>
+              </div>
+              <div class="text-right">
+                <span class="text-[11px] uppercase font-mono tracking-wider text-slate-400">Target Prospect</span>
+                <div id="campaign-target-lead" class="text-sm font-semibold text-white mt-0.5">Elena Rostova @ PayStream</div>
+              </div>
+            </div>
+            <div id="campaign-hooks" class="mt-2 text-xs text-slate-400 border-t border-slate-800/80 pt-2 flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- 1. LinkedIn Connection Request Card -->
+          <div class="glass-panel rounded-2xl p-4 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <div class="w-6 h-6 rounded bg-[#0077b5]/20 text-[#0077b5] flex items-center justify-center font-bold text-xs">in</div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">LinkedIn Connection Note</h3>
+              </div>
+              <div class="flex items-center space-x-3">
+                <span id="li-char-count" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">0 / 300 chars</span>
+                <button onclick="copySnippet('outreach-li-conn', this)" class="text-xs text-cyan-400 hover:text-cyan-300">Copy</button>
+              </div>
+            </div>
+            <div id="outreach-li-conn" class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-200 font-mono leading-relaxed select-text min-h-[50px]">
+              <span class="text-slate-500 italic">Click 'Generate Multi-Channel Campaign' to produce connection note...</span>
+            </div>
+          </div>
+
+          <!-- 2. LinkedIn Direct Message Card -->
+          <div class="glass-panel rounded-2xl p-4 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <div class="w-6 h-6 rounded bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-xs">💬</div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">LinkedIn Direct Message</h3>
+              </div>
+              <button onclick="copySnippet('outreach-li-dm', this)" class="text-xs text-cyan-400 hover:text-cyan-300">Copy</button>
+            </div>
+            <div id="outreach-li-dm" class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-200 font-mono leading-relaxed select-text whitespace-pre-wrap min-h-[70px]">
+              <span class="text-slate-500 italic">Conversational InMail / Direct Message with RAG proof point will appear here...</span>
+            </div>
+          </div>
+
+          <!-- 3. Cold Email Suite Card -->
+          <div class="glass-panel rounded-2xl p-4 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <div class="w-6 h-6 rounded bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-xs">📧</div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Cold Email & Subject Angles</h3>
+              </div>
+              <button onclick="copySnippet('outreach-email-body', this)" class="text-xs text-cyan-400 hover:text-cyan-300">Copy Body</button>
+            </div>
+
+            <!-- Subject Line Variations -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-medium text-slate-400">Subject Line Variations (Click to Copy):</div>
+              <div id="outreach-subjects-list" class="space-y-1">
+                <div class="text-xs font-mono p-2 rounded bg-slate-900 border border-slate-800 text-slate-400">1. quick thought re: PayStream Global</div>
+                <div class="text-xs font-mono p-2 rounded bg-slate-900 border border-slate-800 text-slate-400">2. tackling AML compliance at PayStream Global?</div>
+                <div class="text-xs font-mono p-2 rounded bg-slate-900 border border-slate-800 text-slate-400">3. idea for Elena (PayStream + Nexus)</div>
+              </div>
+            </div>
+
+            <!-- Email Body -->
+            <div id="outreach-email-body" class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-200 font-mono leading-relaxed select-text whitespace-pre-wrap min-h-[110px]">
+              <span class="text-slate-500 italic">High-converting cold email body with semantically matched case study will appear here...</span>
+            </div>
+          </div>
+
+          <!-- 4. Follow-Up & Elevator Pitch Card -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Follow-up -->
+            <div class="glass-panel rounded-2xl p-4 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">🔄 Follow-Up Bump</h3>
+                <button onclick="copySnippet('outreach-follow-up', this)" class="text-xs text-cyan-400 hover:text-cyan-300">Copy</button>
+              </div>
+              <div id="outreach-follow-up" class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-200 font-mono leading-relaxed select-text whitespace-pre-wrap min-h-[60px]">
+                <span class="text-slate-500 italic">Value-add bump...</span>
+              </div>
+            </div>
+
+            <!-- Pitch Snippet -->
+            <div class="glass-panel rounded-2xl p-4 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">⚡ 1-Sentence Pitch</h3>
+                <button onclick="copySnippet('outreach-pitch', this)" class="text-xs text-cyan-400 hover:text-cyan-300">Copy</button>
+              </div>
+              <div id="outreach-pitch" class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-200 font-mono leading-relaxed select-text italic min-h-[60px]">
+                <span class="text-slate-500 italic">Tailored value pitch...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Bar -->
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <span class="text-xs text-slate-400">Export Campaign:</span>
+            <div class="flex items-center space-x-2">
+              <button onclick="exportCampaign('csv')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+                <span>CSV (Apollo/Instantly)</span>
+              </button>
+              <button onclick="exportCampaign('json')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+                <span>JSON Dossier</span>
+              </button>
+              <button onclick="exportCampaign('md')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+                <span>Markdown Report</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: KNOWLEDGE BASE (RAG)                -->
+    <!-- ========================================== -->
+    <section id="tab-knowledge" class="tab-content hidden space-y-6">
+
+      <!-- Header -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <span>RAG Knowledge Base & Case Studies</span>
+              <span id="kb-count-pill" class="text-xs font-mono font-normal px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                3 Indexed Docs
+              </span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+              Upload and index your company's case studies, client success metrics, and battlecards. When generating outreach, the semantic search engine queries this knowledge base and automatically inserts the most relevant evidence into the email and LinkedIn messages.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Upload File Button -->
+            <label class="cursor-pointer py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>Upload (.txt / .md / .json)</span>
+              <input type="file" id="kb-file-input" accept=".txt,.md,.json" class="hidden" onchange="handleFileUpload(event)">
+            </label>
+
+            <!-- Add Case Study Modal Button -->
+            <button onclick="openAddDocModal()" class="py-2 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-md transition flex items-center gap-1.5">
+              <span>➕ Add Case Study</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Semantic Query Tester -->
+      <div class="glass-panel rounded-2xl p-5 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            Live Semantic RAG Query Tester
+          </span>
+          <span class="text-[11px] text-slate-500">Test how the vector engine retrieves case studies for prospect queries</span>
+        </div>
+
+        <div class="flex gap-2">
+          <input
+            id="kb-search-input"
+            type="text"
+            placeholder="e.g. 'Kubernetes latency spikes during 50M API peak load' or 'Reducing cross-border AML false-positive declines'"
+            class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 font-mono"
+            onkeydown="if(event.key==='Enter') testSearchKnowledge()"
+          >
+          <button onclick="testSearchKnowledge()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-medium border border-slate-700 transition">
+            Search Vector Index
+          </button>
+        </div>
+
+        <!-- Search Results Preview -->
+        <div id="kb-search-results" class="hidden space-y-2 pt-2 border-t border-slate-800/80">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Indexed Knowledge Documents List -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-slate-200">Indexed Knowledge Documents</h2>
+          <button onclick="loadKnowledgeBase()" class="text-xs text-slate-400 hover:text-slate-200">↻ Refresh List</button>
+        </div>
+
+        <div id="kb-docs-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: BATCH CAMPAIGN ENGINE               -->
+    <!-- ========================================== -->
+    <section id="tab-batch" class="tab-content hidden space-y-6">
+      
+      <div class="glass-panel rounded-2xl p-6 border border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+              <span>Batch Campaign Processing Engine</span>
+              <span class="text-xs font-mono font-normal px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">RAG Bulk Outreach</span>
+            </h1>
+            <p class="text-sm text-slate-400 mt-1">
+              Process all prospect profiles simultaneously, automatically querying the knowledge base to retrieve the exact case study for each prospect, and export directly to CSV/JSON.
+            </p>
+          </div>
+
+          <button
+            id="btn-run-batch"
+            onclick="runBatchProcessing()"
+            class="py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-semibold text-xs shadow-lg shadow-emerald-500/20 flex items-center space-x-2 transition"
+          >
+            <span id="batch-btn-text">⚡ Process All Available Leads with RAG</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Batch Results Table -->
+      <div class="glass-panel rounded-2xl p-5 border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Batch Campaigns Output</span>
+          <span id="batch-count-badge" class="text-xs font-mono text-slate-500">0 campaigns generated</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="bg-slate-900 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="px-4 py-3">Lead ID</th>
+                <th class="px-4 py-3">Prospect</th>
+                <th class="px-4 py-3">Company</th>
+                <th class="px-4 py-3">RAG Matched Case Study</th>
+                <th class="px-4 py-3">Match Score</th>
+                <th class="px-4 py-3">LinkedIn Note</th>
+              </tr>
+            </thead>
+            <tbody id="batch-table-body" class="divide-y divide-slate-800/60 bg-slate-950">
+              <tr>
+                <td colspan="6" class="px-4 py-8 text-center text-slate-500 italic">
+                  Click 'Process All Available Leads with RAG' to generate campaigns for all leads in the dataset.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: PRODUCTION EVALUATION & BENCHMARKS  -->
+    <!-- ========================================== -->
+    <section id="tab-benchmark" class="tab-content space-y-6 hidden">
+
+      <!-- Hero Banner -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 relative overflow-hidden border border-slate-800">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <span>Production Evaluation & Benchmark Suite</span>
+              <span class="text-xs font-mono font-normal px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Portfolio Grade</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl">
+              Empirical quantitative validation across 25 ground-truth test prospects. Evaluates Hybrid Retrieval (Dense Vector + BM25 + Reciprocal Rank Fusion) and automated hallucination grounding verification.
+            </p>
+          </div>
+
+          <button
+            id="btn-run-benchmark"
+            onclick="runLiveBenchmark()"
+            class="py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-semibold text-xs shadow-lg shadow-emerald-500/20 flex items-center space-x-2 transition-all transform active:scale-[0.98] whitespace-nowrap"
+          >
+            <svg id="benchmark-spinner" class="hidden animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span id="benchmark-btn-text">⚡ Run Live Benchmark Suite</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <!-- Hit@1 -->
+        <div class="glass-panel rounded-xl p-4 border border-slate-800 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-mono">Hit@1 Rate</div>
+          <div id="eval-hit1" class="text-2xl font-bold text-emerald-400 mt-1">100.0%</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Top-1 Accuracy</div>
+        </div>
+        <!-- Hit@3 -->
+        <div class="glass-panel rounded-xl p-4 border border-slate-800 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-mono">Hit@3 Rate</div>
+          <div id="eval-hit3" class="text-2xl font-bold text-emerald-400 mt-1">100.0%</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Top-3 Recall</div>
+        </div>
+        <!-- MRR -->
+        <div class="glass-panel rounded-xl p-4 border border-slate-800 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-mono">MRR Score</div>
+          <div id="eval-mrr" class="text-2xl font-bold text-cyan-400 mt-1">1.000</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Mean Reciprocal Rank</div>
+        </div>
+        <!-- Latency -->
+        <div class="glass-panel rounded-xl p-4 border border-slate-800 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-mono">Avg Latency</div>
+          <div id="eval-latency" class="text-2xl font-bold text-indigo-400 mt-1">1.28 ms</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Hybrid RRF Query</div>
+        </div>
+        <!-- Grounding Faithfulness -->
+        <div class="glass-panel rounded-xl p-4 border border-slate-800 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-mono">Grounding</div>
+          <div id="eval-grounding" class="text-2xl font-bold text-emerald-400 mt-1">100.0%</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Zero Hallucinations</div>
+        </div>
+        <!-- LinkedIn Limit -->
+        <div class="glass-panel rounded-xl p-4 border border-slate-800 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-mono">Guardrails</div>
+          <div id="eval-guardrails" class="text-2xl font-bold text-cyan-400 mt-1">100.0%</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">≤300 Chars / 0% Cliches</div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Grounding Inspector -->
+      <div class="glass-panel rounded-2xl p-5 border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            Live Factual Grounding & Hallucination Inspector
+          </h2>
+          <span class="text-xs text-slate-400 font-mono">Extracts & Verifies Numbers Against Evidence</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-8 space-y-2">
+            <label class="block text-xs font-medium text-slate-400">Sample Outreach Sentence to Verify:</label>
+            <textarea id="grounding-test-text" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-xs text-white focus:ring-1 focus:ring-emerald-500 focus:outline-none resize-none font-mono">Recently for SecurCloud IAM, we removed 18,000+ inactive over-privileged IAM permissions across multi-cloud environments and cut operational latency by 40%.</textarea>
+          </div>
+
+          <div class="md:col-span-4 space-y-2">
+            <label class="block text-xs font-medium text-slate-400">Select Ground-Truth Evidence Doc:</label>
+            <select id="grounding-test-doc" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+              <option value="cs_01">Cloud Kubernetes Latency Reduction (42%, 35+ hrs)</option>
+              <option value="cs_02">Payment Fraud & AML Automation (78%, 90%)</option>
+              <option value="cs_14" selected>CIEM Privilege Remediation (18,000+ permissions)</option>
+              <option value="cs_05">Cross-Border FX Settlement (99.98%, $1.8M)</option>
+            </select>
+            <button
+              onclick="verifyCustomGrounding()"
+              class="w-full mt-2 py-2.5 px-4 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-700/50 font-semibold text-xs transition"
+            >
+              🛡️ Verify Factual Claims
+            </button>
+          </div>
+        </div>
+
+        <!-- Result Box -->
+        <div id="grounding-inspector-result" class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs font-mono hidden space-y-2">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+
+      <!-- Test Dataset Breakdown Table -->
+      <div class="glass-panel rounded-2xl p-5 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-semibold text-white">25 Ground-Truth Annotated Test Prospects</h2>
+            <p class="text-xs text-slate-400">Exact mapping between prospect pain points and target knowledge documents</p>
+          </div>
+          <span id="eval-dataset-count" class="text-xs font-mono text-cyan-400">25 Annotated Pairs</span>
+        </div>
+
+        <div class="overflow-x-auto max-h-[380px]">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="bg-slate-900 text-slate-400 border-b border-slate-800 sticky top-0">
+              <tr>
+                <th class="px-3 py-2.5">ID</th>
+                <th class="px-3 py-2.5">Lead & Company</th>
+                <th class="px-3 py-2.5">Identified Problem Space</th>
+                <th class="px-3 py-2.5">Ground-Truth Target Case</th>
+                <th class="px-3 py-2.5">Rank</th>
+                <th class="px-3 py-2.5">Latency</th>
+                <th class="px-3 py-2.5">Status</th>
+              </tr>
+            </thead>
+            <tbody id="eval-table-body" class="divide-y divide-slate-800/60 bg-slate-950">
+              <!-- Dynamically populated or rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Modal: Add New Case Study -->
+  <div id="add-doc-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="glass-panel rounded-2xl max-w-xl w-full p-6 border border-slate-700 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span>📚 Add New Case Study / Knowledge Doc</span>
+        </h3>
+        <button onclick="closeAddDocModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Case Study Title *</label>
+          <input id="doc-title" type="text" placeholder="e.g. Enterprise Cloud Cost & Latency Reduction" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Target Industry *</label>
+            <input id="doc-industry" type="text" placeholder="e.g. B2B Cloud SaaS" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Client / Domain Reference</label>
+            <input id="doc-client" type="text" placeholder="e.g. ScaleMesh Networks (or Anonymous)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Key Verified Metric / Proof Point *</label>
+          <input id="doc-metrics" type="text" placeholder="e.g. Cut cloud latency spikes by 42% and saved 35+ weekly DevOps hours" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Executive Summary *</label>
+          <textarea id="doc-summary" rows="2" placeholder="Brief summary of the challenge, solution, and takeaway..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Full Content / Context Notes *</label>
+          <textarea id="doc-content" rows="4" placeholder="Detailed case study background, implementation steps, and architecture details..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Domain Tags (comma-separated)</label>
+          <input id="doc-tags" type="text" placeholder="e.g. kubernetes, latency, devops, cloud infrastructure" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-1 focus:ring-cyan-500 focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end space-x-2 pt-3 border-t border-slate-800">
+        <button onclick="closeAddDocModal()" class="px-4 py-2 text-xs rounded-lg text-slate-400 hover:text-slate-200">Cancel</button>
+        <button onclick="submitNewDoc()" class="px-5 py-2 text-xs rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-semibold shadow-md transition">
+          Index Document
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-4 px-4 sm:px-6 lg:px-8 mt-auto text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        <span>AI Lead Personalizer & RAG Outreach Studio</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span>Semantic Vector RAG</span>
+        <span>•</span>
+        <span>LinkedIn Connection (≤ 300 chars)</span>
+        <span>•</span>
+        <span>Cold Email Suite</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App JavaScript -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🎯 Run AI Lead Personalizer",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe run.py",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
