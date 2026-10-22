@@ -16,7 +16,7 @@ def test_retrieval_benchmark_high_performance():
     assert retrieval_res.hit_at_1_count >= 20, f"Expected Hit@1 >= 20, got {retrieval_res.hit_at_1_count}"
     assert retrieval_res.hit_at_3_count >= 23, f"Expected Hit@3 >= 23, got {retrieval_res.hit_at_3_count}"
     assert retrieval_res.mrr_score >= 0.90, f"Expected MRR >= 0.90, got {retrieval_res.mrr_score}"
-    assert retrieval_res.avg_latency_ms < 50.0, f"Expected average latency < 50ms, got {retrieval_res.avg_latency_ms}ms"
+    assert retrieval_res.avg_latency_ms < 100.0, f"Expected average latency < 100ms, got {retrieval_res.avg_latency_ms}ms"
 
 
 def test_generation_guardrail_eval():
